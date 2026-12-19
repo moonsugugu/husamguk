@@ -1,0 +1,3 @@
+# 그림·소리·코드: 하루 동안 다시 받지 않음 (첫 화면 HTML은 늘 새로)
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

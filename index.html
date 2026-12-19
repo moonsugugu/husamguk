@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>후삼국시대 — 한국사 전략 2편</title>
+<meta name="description" content="후백제·후고구려(고려)·신라 가운데 한 나라를 골라 세 막에 걸쳐 후삼국시대(900~936년)의 역사를 따라가는 한국사 전략 수업 활동입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="문수네집">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="후삼국시대 | 한국사 전략 2편 · 문수네집">
+<meta property="og:description" content="후백제·후고구려(고려)·신라 가운데 한 나라를 골라 세 막에 걸쳐 후삼국시대(900~936년)의 역사를 따라가는 한국사 전략 수업 활동입니다.">
+<meta property="og:url" content="https://moonsugugu.github.io/husamguk/">
+<meta property="og:image" content="https://moonsugugu.github.io/husamguk/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="후삼국시대 한국사 전략 2편">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="후삼국시대 | 한국사 전략 2편 · 문수네집">
+<meta name="twitter:description" content="후백제·후고구려(고려)·신라 가운데 한 나라를 골라 세 막에 걸쳐 후삼국시대(900~936년)의 역사를 따라가는 한국사 전략 수업 활동입니다.">
+<meta name="twitter:image" content="https://moonsugugu.github.io/husamguk/og.jpg">
+<script>
+  // ES5 로만 쓴다: 업데이트가 막힌 학교 태블릿 브라우저에서도 이 부분은 돌아야 한다 (코드룰 20번)
+  (function () {
+    function at(i) { i = Math.trunc(i) || 0; if (i < 0) i += this.length; return i < 0 || i >= this.length ? undefined : this[i]; }
+    [Array.prototype, String.prototype].forEach(function (p) {
+      if (!p.at) Object.defineProperty(p, 'at', { value: at, writable: true, configurable: true });
+    });
+    // ponytail: 숫자만 든 객체(막의 목표 가중치)를 복제하는 데만 씀. Map·Date를 복제하게 되면 제대로 된 대체 코드로
+    if (!window.structuredClone) window.structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); };
+    setTimeout(function () {
+      var note = document.getElementById('boot-note');
+      if (note) note.innerHTML = '<b>화면이 열리지 않았어요.</b><br>1. 인터넷 연결을 확인하고 새로 고침해 주세요.<br>2. 카카오톡·네이버 앱으로 열었다면 크롬·사파리·삼성 인터넷 같은 기본 브라우저로 열어 주세요.<br>3. 학교 태블릿이면 브라우저를 최신으로 업데이트해 주세요.';
+    }, 15000);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-dVJ1XwvW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BMJQ48wu.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="ui">
+  <header class="plate" id="top">
+    <div class="realm"><i id="realm-dot"></i><b id="realm-name">후백제</b><span id="date">900년</span><span id="peace"></span></div>
+    <ul class="res" id="res"></ul>
+  </header>
+  <div class="plate turn" id="turn"><span>턴</span><b id="turn-n">1</b><small id="turn-max">/ 40</small></div>
+  <section class="plate panel" id="panel" hidden></section>
+  <div class="tip" id="tip" hidden></div>
+  <p class="hint" id="hint"></p>
+  <button class="btn tech-btn" id="tech-btn">제도</button>
+  <button class="opt-btn" id="opt-btn" aria-label="설정">설정</button>
+  <aside class="advisor" id="advisor" hidden></aside>
+  <div class="card-wrap opts-wrap" id="opts" hidden>
+    <article class="card opts">
+      <span class="era-kicker">후삼국시대 · 설정</span>
+      <h2>게임 설정</h2>
+      <div class="opt-row"><b>신하의 안내</b><div class="seg" id="opt-guide"></div></div>
+      <div class="opt-row"><b>배경음악</b><div class="seg" id="opt-bgm"></div></div>
+      <div class="opt-row"><b>효과음</b><div class="seg" id="opt-sfx"></div></div>
+      <div class="opt-row"><b>처음 안내</b><button class="adv-off" id="opt-reset">처음부터 다시 듣기</button></div>
+      <button class="btn" id="opt-close">닫기</button>
+    </article>
+  </div>
+  <nav class="roster" id="roster" aria-label="내 부대"></nav>
+  <div class="goal-ask plate" id="goal-ask" role="dialog" hidden></div>
+  <button class="group-btn" id="group-btn" title="지도를 끌어 상자 안의 우리 부대를 함께 고릅니다 (마우스는 오른쪽 단추나 Ctrl을 누른 채 끌기)">여러 부대 고르기</button>
+  <button class="undo-btn" id="undo" hidden>이동 되돌리기<kbd>Ctrl+Z</kbd></button>
+  <button class="btn" id="end-turn">턴 넘기기<kbd>Space</kbd></button>
+  <div class="card-wrap" id="card" hidden>
+    <article class="card">
+      <figure class="scene" id="card-scene" hidden><img alt=""></figure>
+      <span class="era-kicker" id="card-kicker"></span>
+      <h2 id="card-title"></h2>
+      <p id="card-body"></p>
+      <div class="choices" id="card-choices" hidden></div>
+      <aside class="record" id="card-record" hidden></aside>
+      <button class="btn" id="card-btn"></button>
+    </article>
+  </div>
+  <div class="gc-wrap gl-wrap" id="glineup" hidden></div>
+  <div class="gc-wrap" id="gcard" hidden></div>
+  <div class="start" id="start">
+    <div class="start-inner">
+      <div class="brand-row">
+        <span class="made">made by</span>
+        <details class="drop"><summary class="brand-btn">🏠 문수네집</summary><div class="menu">
+          <a class="brand-btn mi" href="https://moonsunezipbrand.vercel.app/" target="_blank" rel="noopener"><span class="mi-ic" style="--c:#e9b08a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span class="mi-tx"><b>선생님소개</b></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="brand-btn mi" href="https://moonsunezip.com" target="_blank" rel="noopener"><span class="mi-ic" style="--c:#9fc3c9"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 13h6M7 16.5h10"/></svg></span><span class="mi-tx"><b>컨텐츠사이트</b><small>moonsunezip.com</small></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></details>
+        <a class="brand-btn" href="https://www.instagram.com/moonsune.zip/" target="_blank" rel="noopener">📸 Instagram</a>
+        <details class="drop"><summary class="brand-btn">💬 커뮤니티&amp;문의</summary><div class="menu">
+          <a class="brand-btn mi kakao" href="https://open.kakao.com/o/pONPzXui" target="_blank" rel="noopener" aria-label="문수네집들이 바이브코딩 AI스터디 교사모임 (카카오톡 오픈채팅)"><span class="mi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span class="mi-tx"><b>문수네집들이</b><small>바이브코딩 AI스터디 교사모임</small></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="brand-btn mi kakao" href="https://open.kakao.com/o/s9CERxJi" target="_blank" rel="noopener" aria-label="1:1 문의 (버그 &amp; 프로그램 개선 아이디어) (카카오톡 오픈채팅)"><span class="mi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span class="mi-tx"><b>1:1 문의</b><small>버그 &amp; 프로그램 개선 아이디어</small></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></details>
+      </div>
+      <span class="era-kicker">한국사 전략 · 2편</span>
+      <h1>후삼국시대</h1>
+      <p class="series-note">1편 <a href="https://samguk.mumuworld.com/" target="_blank" rel="noopener">「한국사 전략: 삼국시대」</a>(이준용 선생님)의 틀을 이어받아 만든 2편입니다.</p>
+      <button class="btn cont" id="continue" hidden></button>
+      <div class="acts" id="acts"></div>
+      <div class="guide-pick"><b>판 길이</b><div class="seg" id="start-pace"></div><span id="start-pace-note"></span></div>
+      <div class="guide-pick"><b>적의 기세</b><div class="seg" id="start-foe"></div><span id="start-foe-note"></span></div>
+      <div class="guide-pick"><b>신하의 안내</b><div class="seg" id="start-guide"></div><span id="start-guide-note"></span></div>
+      <p class="lead" id="lead"></p>
+      <div class="kingdoms" id="kingdoms"><p id="boot-note" class="boot-note">후삼국시대를 불러오는 중이에요…</p></div>
+      <section class="privacy-policy">
+        <details id="privacy">
+          <summary>학교용 SW 보안 및 개인정보보호 준수 안내<small>개인정보 처리방침</small></summary>
+          <div class="privacy-cards">
+            <div><h3>최소처리 원칙 준수</h3><ul><li><b>데이터 최소화:</b> 회원가입과 로그인 없이 쓰며, 실명·전화번호·이메일·주소·사진·위치를 받지 않습니다.</li><li><b>처리 항목:</b> 고른 나라와 막, 막마다 이룬 목표·확인 문제 수, 판 설정, 소리 켜기·끄기, 본 안내 목록입니다.</li><li><b>보유 기간:</b> 서버로 보내지 않고 이용자 기기의 브라우저에만 저장합니다.</li></ul></div>
+            <div><h3>개인정보 안전조치 의무</h3><ul><li><b>서버 저장 없음:</b> 진행 내용은 이용자 기기 안에서만 계산하고 저장합니다.</li><li><b>외부 전송 차단:</b> 외부 AI, 광고, 이용 분석 도구를 쓰지 않습니다.</li></ul></div>
+            <div><h3>열람/정정/삭제/처리정지 절차</h3><ul><li><b>이용자 권리 보장:</b> 보호책임자에게 이메일로 요청하면 지체 없이 처리합니다.</li><li><b>바로 지우기:</b> 브라우저 설정에서 이 사이트의 데이터를 지우면 저장된 값이 모두 사라집니다.</li></ul></div>
+            <div><h3>만14세 미만 아동의 개인정보 보호</h3><ul><li><b>법정대리인 권리:</b> 법정대리인은 아동의 개인정보에 대해 제6조의 권리를 대신 행사할 수 있습니다.</li><li><b>안전한 참여:</b> 법정대리인 동의가 필요한 개인정보(실명, 연락처 등)를 받지 않도록 만들었습니다.</li></ul></div>
+            <div><h3>보호책임자/제3자제공/위탁 등</h3><ul><li><b>제3자 제공·위탁:</b> 정보를 제3자에게 제공하지 않고, 처리 업무를 다른 곳에 맡기지 않습니다.</li><li><b>개인정보 보호책임자:</b> 이문수 (문수네집 운영팀, xdaethx@naver.com)</li></ul></div>
+          </div>
+          <h3>한국사 전략: 후삼국시대 개인정보 처리방침</h3>
+          <p><b>제1조 (총칙)</b> 「한국사 전략: 후삼국시대」(이하 &#x27;서비스&#x27;)는 문수네집이 운영하는 수업용 한국사 전략 웹앱입니다. 서비스는 「개인정보 보호법」을 지키며, 꼭 필요한 정보만 처리합니다. 회원가입과 로그인 없이 쓸 수 있습니다. 이 방침은 서비스 첫 화면 맨 아래에서 볼 수 있습니다.</p>
+          <p><b>제2조 (처리하는 개인정보 항목과 목적)</b> 서비스는 이름이나 글을 입력받지 않으며, 다음 값만 처리합니다.</p>
+          <ul><li>처리 항목: 고른 나라와 막, 막마다 이룬 목표 수와 확인 문제 맞힌 수, 판 길이·적의 기세·신하의 안내 설정, 배경음악·효과음 켜기와 끄기, 이미 본 안내 목록, 따라 하기를 마쳤는지 여부</li><li>처리 목적: 다음 막 이어 하기와 설정 기억</li><li>받지 않는 정보: 실명, 전화번호, 이메일, 주소, 사진, 위치</li></ul>
+          <p><b>제3조 (보유 기간과 파기)</b></p>
+          <ul><li>위 값은 서버로 보내지 않고 이용자 기기의 브라우저 저장소(localStorage)에만 저장합니다. 브라우저에서 이 사이트의 데이터를 지우면 함께 사라집니다.</li><li>다음 막으로 넘어갈 때 쓰는 표시 하나는 탭을 닫으면 사라지는 저장소(sessionStorage)에 잠깐 두며, 다음 막을 열 때 바로 지웁니다.</li><li>서비스는 서버나 데이터베이스에 개인정보를 저장하지 않습니다.</li></ul>
+          <p><b>제4조 (제3자 제공과 처리 위탁)</b></p>
+          <ul><li>제3자 제공: 처리한 정보를 제3자에게 제공하지 않습니다.</li><li>처리 위탁: 처리 업무를 다른 곳에 맡기지 않습니다.</li></ul>
+          <p><b>제5조 (개인정보의 안전성 확보 조치)</b></p>
+          <ul><li>서버 저장 없음: 진행 내용은 이용자 기기 안에서만 계산하고 저장하며, 서버로 보내지 않습니다.</li><li>외부 전송 차단: 외부 AI, 광고, 이용 분석 도구를 쓰지 않습니다. 화면 글꼴(Google Fonts)만 외부에서 불러오며, 이때 진행 내용이나 설정은 보내지 않습니다.</li></ul>
+          <p><b>제6조 (이용자의 권리와 행사 방법)</b></p>
+          <ul><li>이용자는 언제든 자기 개인정보의 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 제8조의 보호책임자에게 이메일로 요청하면 지체 없이 처리합니다. 기기에 저장된 값은 브라우저 설정에서 이 사이트의 데이터를 지우면 바로 삭제됩니다.</li></ul>
+          <p><b>제7조 (만 14세 미만 아동의 개인정보 보호)</b></p>
+          <ul><li>서비스는 법정대리인 동의가 필요한 개인정보(실명, 연락처 등)를 받지 않도록 만들었습니다. 아동은 선생님 지도 아래 이름을 넣지 않고 참여하며, 법정대리인은 아동의 개인정보에 대해 제6조의 권리를 대신 행사할 수 있습니다.</li></ul>
+          <p><b>제8조 (개인정보 보호책임자)</b></p>
+          <ul><li>성명: 이문수 (문수네집 운영팀)</li><li>연락처: xdaethx@naver.com</li></ul>
+          <p><b>부칙</b> 이 방침은 2026년 12월 20일부터 시행합니다.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+  <div class="cview-wrap" id="cview" hidden></div>
+  <div class="prologue" id="prologue" hidden>
+    <div class="lb top"><b class="pl-year" id="pl-year"></b><button class="pl-skip" id="pl-skip">건너뛰기</button></div>
+    <div class="lb bot"><div class="pl-cap"><small id="pl-place"></small><p id="pl-text"></p></div><ol class="pl-dots" id="pl-dots"></ol></div>
+  </div>
+  <div class="repaint" id="repaint" hidden></div>
+</div>
+</body>
+</html>
+
