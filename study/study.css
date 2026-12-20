@@ -1,0 +1,156 @@
+/* 후삼국시대 학습자료 공용 모양 — 게임(src/ui.css)의 한지·먹·주홍 색을 그대로 쓴다 */
+:root {
+  --plaster: #f1dcb0;
+  --plaster-2: #e6c993;
+  --ink: #2a1d14;
+  --ink-soft: rgba(42, 29, 20, .62);
+  --cinnabar: #b13f25;
+  --ochre: #c48a2c;
+  --paper: color-mix(in srgb, var(--plaster) 30%, #fff);
+  --wash: color-mix(in srgb, var(--plaster) 55%, #fff);
+  --title: 'Song Myung', 'Batang', serif;
+  --body: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+  --han: 'Batang', 'Song Myung', serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 32px 16px 48px; background: var(--plaster); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
+main { max-width: 800px; margin: 0 auto; padding: 40px 48px 32px; background: var(--paper); border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--ink-soft); }
+a { color: var(--cinnabar); }
+img { max-width: 100%; }
+
+/* 머리 */
+.kicker { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--cinnabar); font-weight: 700; }
+h1 { margin: 4px 0 6px; font-family: var(--title); font-weight: 400; font-size: 38px; line-height: 1.2; }
+.lede { margin: 0 0 20px; font-size: 17px; color: var(--ink-soft); }
+.back { display: inline-block; margin-bottom: 20px; font-size: 14px; }
+.note { margin: 16px 0; padding: 12px 16px; border: 1px solid var(--ink); background: var(--wash); font-size: 15px; }
+.note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+.note ul { margin: 4px 0 0; padding-left: 20px; }
+.toc { margin: 16px 0 8px; padding: 0; list-style: none; columns: 2; column-gap: 24px; font-size: 15px; }
+.toc li { break-inside: avoid; padding: 2px 0; border-bottom: 1px dotted var(--ink-soft); }
+.toc b { color: var(--cinnabar); font-weight: 400; font-family: var(--title); margin-right: 6px; }
+
+/* 장·절 */
+h2 { margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); font-family: var(--title); font-weight: 400; font-size: 26px; line-height: 1.3; break-after: avoid; }
+h2 .no { color: var(--cinnabar); margin-right: 10px; }
+h3 { margin: 22px 0 8px; font-family: var(--title); font-weight: 400; font-size: 19px; line-height: 1.35; break-after: avoid; }
+p { margin: 0 0 10px; }
+.small { font-size: 14px; color: var(--ink-soft); }
+q { quotes: '“' '”'; }
+
+/* 표: 얇은 먹선 */
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 14.5px; line-height: 1.55; }
+th, td { border: 1px solid var(--ink); padding: 5px 8px; vertical-align: top; text-align: left; }
+th { background: var(--wash); font-weight: 700; }
+tr { break-inside: avoid; }
+td.y { white-space: nowrap; font-variant-numeric: tabular-nums; width: 4.2em; }
+td.n { white-space: nowrap; text-align: center; width: 2.4em; }
+.tbl-tight td, .tbl-tight th { padding: 4px 6px; font-size: 13.5px; }
+
+/* 표시 도장 */
+.tag { display: inline-block; margin: 0 2px; padding: 0 5px; border: 1px solid currentColor; font-size: 12.5px; line-height: 1.45; white-space: nowrap; vertical-align: 1px; }
+.tag.won { color: var(--cinnabar); }
+.tag.baek { color: var(--ink); }
+.tag.gal { color: var(--ink); border-color: var(--ochre); box-shadow: inset 0 0 0 1px var(--ochre); }
+
+/* 사료 상자 */
+.src { counter-increment: src; margin: 14px 0; padding: 12px 16px 10px; border: 1px solid var(--ink); background: #fff; break-inside: avoid; }
+body { counter-reset: src; }
+.src > h3 { margin: 0 0 8px; font-size: 18px; }
+.src > h3::before { content: '사료 ' counter(src) '. '; color: var(--cinnabar); }
+.src dl { display: grid; grid-template-columns: 5.6em 1fr; gap: 4px 12px; margin: 0; font-size: 15px; line-height: 1.65; }
+.src dt { color: var(--ink-soft); font-size: 13.5px; padding-top: 2px; }
+.src dd { margin: 0; }
+.src dd.han { font-family: var(--han); font-size: 15.5px; letter-spacing: .03em; padding-left: 10px; border-left: 2px solid var(--ink); }
+.src dd.han span { display: block; }
+.src dd.game { padding: 4px 8px; background: var(--wash); }
+.src .pics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.src .pics img { height: 84px; width: auto; border: 1px solid var(--ink-soft); background: var(--paper); }
+
+/* 막 상자 */
+.act { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--ink); break-inside: avoid; background: #fff; }
+.act h3 { margin: 0 0 4px; }
+.act .meta { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+.act ul { margin: 4px 0 0; padding-left: 18px; font-size: 14.5px; }
+.act li { margin: 1px 0; }
+
+/* 인물 카드 */
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 12px 0; }
+.person { display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--ink); background: #fff; break-inside: avoid; }
+.person img { width: 60px; height: 60px; flex: none; border-radius: 50%; border: 1px solid var(--ink); }
+.person b { font-family: var(--title); font-weight: 400; font-size: 18px; }
+.person .role { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; margin-bottom: 2px; }
+.person p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+/* 질문 */
+ol.ask { padding-left: 22px; } ol.ask li { margin: 0 0 10px; break-inside: avoid; }
+
+/* 목록 카드(index) */
+.cards { display: grid; gap: 16px; margin: 20px 0; }
+.card { padding: 18px 20px; border: 1px solid var(--ink); background: #fff; }
+.card h2 { margin: 0 0 4px; border: 0; padding: 0; font-size: 24px; }
+.card .pages { font-size: 14px; color: var(--cinnabar); margin: 0 0 8px; }
+.card p { margin: 0 0 12px; font-size: 15px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 8px 16px; border: 2px solid var(--ink); background: var(--plaster); color: var(--ink); text-decoration: none; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
+.btn:hover { background: #f7e7c4; }
+.btn.alt { background: #fff; }
+
+/* 꼬리말 */
+footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+footer p { margin: 0; }
+
+.break { break-before: page; }
+
+@media (max-width: 640px) {
+  body { padding: 0; }
+  main { padding: 24px 18px; border: 0; box-shadow: none; }
+  h1 { font-size: 30px; }
+  .toc { columns: 1; }
+  .people { grid-template-columns: 1fr; }
+  .src dl { grid-template-columns: 1fr; gap: 0; }
+  .src dt { padding-top: 6px; }
+  table { display: block; overflow-x: auto; font-size: 13px; }
+  th, td { padding: 4px 5px; }
+}
+
+/* 인쇄(A4) */
+@page {
+  size: A4; margin: 15mm;
+  @bottom-left { content: '한국사 전략 2편 · 후삼국시대 · made by 문수네집'; font-family: 'Gowun Dodum', sans-serif; font-size: 7.5pt; color: #6d5d50; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font-family: 'Gowun Dodum', sans-serif; font-size: 7.5pt; color: #6d5d50; }
+}
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { padding: 0; background: #fff; font-size: 10pt; line-height: 1.62; }
+  main { max-width: none; padding: 0; border: 0; box-shadow: none; background: #fff; }
+  .back, .noprint { display: none; }
+  h1 { font-size: 24pt; }
+  .lede { font-size: 11pt; margin-bottom: 10pt; }
+  h2 { font-size: 15.5pt; margin: 18pt 0 8pt; }
+  h3 { font-size: 11.5pt; margin: 10pt 0 4pt; }
+  .note, .toc { font-size: 9.5pt; }
+  table { font-size: 8.8pt; margin: 6pt 0 10pt; }
+  th, td { padding: 2.5pt 4pt; }
+  .tbl-tight td, .tbl-tight th { font-size: 8.4pt; padding: 2pt 3.5pt; }
+  .tag { font-size: 7.5pt; }
+  .src { margin: 5pt 0; padding: 5pt 8pt 4pt; }
+  .src > h3 { font-size: 10.5pt; margin-bottom: 3pt; }
+  .src dl { grid-template-columns: 5em 1fr; font-size: 9pt; line-height: 1.5; gap: 1.5pt 7pt; }
+  .src dt { font-size: 8.3pt; }
+  .src dd.han { font-size: 9.6pt; }
+  .src .pics img { height: 42pt; }
+  .act { margin: 7pt 0; padding: 6pt 9pt; }
+  .act ul { font-size: 9pt; }
+  .act .meta { font-size: 8.8pt; margin-bottom: 4pt; }
+  .people { gap: 5pt 8pt; margin: 6pt 0; }
+  .person { padding: 4pt 6pt; gap: 7pt; }
+  .person img { width: 38pt; height: 38pt; }
+  .person b { font-size: 11pt; }
+  .person .role { font-size: 7.8pt; }
+  .person p { font-size: 8.6pt; line-height: 1.5; }
+  ol.ask li { margin-bottom: 5pt; }
+  footer { margin-top: 6pt; padding-top: 4pt; font-size: 8pt; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
