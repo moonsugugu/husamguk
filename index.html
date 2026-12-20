@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-DDsgLP10.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bsw77uTl.css">
+  <script type="module" crossorigin src="./assets/index-CBJwl6F0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1oqV67o.css">
 </head>
 <body>
 <div id="game"></div>
@@ -81,11 +81,14 @@
       <div class="opt-row"><b>배경음악</b><div class="seg" id="opt-bgm"></div></div>
       <div class="opt-row"><b>효과음</b><div class="seg" id="opt-sfx"></div></div>
       <div class="opt-row"><b>처음 안내</b><button class="adv-off" id="opt-reset">처음부터 다시 듣기</button></div>
+      <div class="opt-row"><b>판 저장</b><div class="opt-file"><button class="adv-off" id="opt-save">파일로 저장</button><button class="adv-off" id="opt-load">파일 불러오기</button></div></div>
+      <div class="opt-row"><b>처음으로</b><button class="adv-off" id="opt-lobby">로비로 돌아가기</button></div>
       <button class="btn" id="opt-close">닫기</button>
     </article>
   </div>
   <nav class="roster" id="roster" aria-label="내 부대"></nav>
   <div class="goal-ask plate" id="goal-ask" role="dialog" hidden></div>
+  <div class="duel" id="duel" aria-label="일기토" hidden></div>
   <div class="goal-ask plate" id="end-ask" role="dialog" aria-label="턴 넘기기 확인" hidden></div>
   <div class="dock"><!-- 오른쪽 아래 단추는 한 줄로 쌓는다(서로 덮지 않게) -->
     <button class="undo-btn" id="undo" hidden>이동 되돌리기<kbd>Ctrl+Z</kbd></button>
@@ -120,12 +123,15 @@
         <details class="drop"><summary class="brand-btn">💬 커뮤니티&amp;문의</summary><div class="menu">
           <a class="brand-btn mi kakao" href="https://open.kakao.com/o/pONPzXui" target="_blank" rel="noopener" aria-label="문수네집들이 바이브코딩 AI스터디 교사모임 (카카오톡 오픈채팅)"><span class="mi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span class="mi-tx"><b>문수네집들이</b><small>바이브코딩 AI스터디 교사모임</small></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="brand-btn mi kakao" href="https://open.kakao.com/o/s9CERxJi" target="_blank" rel="noopener" aria-label="1:1 문의 (버그 &amp; 프로그램 개선 아이디어) (카카오톡 오픈채팅)"><span class="mi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span class="mi-tx"><b>1:1 문의</b><small>버그 &amp; 프로그램 개선 아이디어</small></span><svg class="mi-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></details>
+        <a class="brand-btn" href="https://www.mumuclass.kr/" target="_blank" rel="noopener">무무클래스</a>
         <a class="lesson-link" href="study/index.html" target="_blank" rel="noopener">학습자료 · 사료집 PDF</a>
       </div>
       <span class="era-kicker">한국사 전략 · 2편</span>
       <h1>후삼국시대</h1>
-      <p class="series-note">1편 <a href="https://samguk.mumuworld.com/" target="_blank" rel="noopener">「한국사 전략: 삼국시대」</a>(이준용 선생님)의 틀을 이어받아 만든 2편입니다.</p>
+      <p class="series-note">1편 <a href="https://samguk.mumuworld.com/" target="_blank" rel="noopener">「한국사 전략: 삼국시대」</a>(무무클래스님)의 틀을 이어받아 만든 2편입니다.</p>
       <button class="btn cont" id="continue" hidden></button>
+      <button class="adv-off lobby-load" id="lobby-load">저장한 판 불러오기 (파일)</button>
+      <input type="file" id="load-file" hidden>
       <div class="acts" id="acts"></div>
       <div class="guide-pick"><b>판 길이</b><div class="seg" id="start-pace"></div><span id="start-pace-note"></span></div>
       <div class="guide-pick"><b>적의 기세</b><div class="seg" id="start-foe"></div><span id="start-foe-note"></span></div>
@@ -146,9 +152,9 @@
           <h3>한국사 전략: 후삼국시대 개인정보 처리방침</h3>
           <p><b>제1조 (총칙)</b> 「한국사 전략: 후삼국시대」(이하 &#x27;서비스&#x27;)는 문수네집이 운영하는 수업용 한국사 전략 웹앱입니다. 서비스는 「개인정보 보호법」을 지키며, 꼭 필요한 정보만 처리합니다. 회원가입과 로그인 없이 쓸 수 있습니다. 이 방침은 서비스 첫 화면 맨 아래에서 볼 수 있습니다.</p>
           <p><b>제2조 (처리하는 개인정보 항목과 목적)</b> 서비스는 이름이나 글을 입력받지 않으며, 다음 값만 처리합니다.</p>
-          <ul><li>처리 항목: 고른 나라와 막, 막마다 이룬 목표 수와 확인 문제 맞힌 수, 판 길이·적의 기세·신하의 안내 설정, 배경음악·효과음 켜기와 끄기, 이미 본 안내 목록, 따라 하기를 마쳤는지 여부</li><li>처리 목적: 다음 막 이어 하기와 설정 기억</li><li>받지 않는 정보: 실명, 전화번호, 이메일, 주소, 사진, 위치</li></ul>
+          <ul><li>처리 항목: 고른 나라와 막, 막마다 이룬 목표 수와 확인 문제 맞힌 수, 판 길이·적의 기세·신하의 안내 설정, 배경음악·효과음 켜기와 끄기, 이미 본 안내 목록, 따라 하기를 마쳤는지 여부, 설정의 '판 저장'을 누르면 만드는 저장 파일에 담기는 판의 진행 내용(땅·성·부대·곳간 등)</li><li>처리 목적: 다음 막 이어 하기, 판을 파일로 저장해 나중에 이어 하기, 설정 기억</li><li>받지 않는 정보: 실명, 전화번호, 이메일, 주소, 사진, 위치</li></ul>
           <p><b>제3조 (보유 기간과 파기)</b></p>
-          <ul><li>위 값은 서버로 보내지 않고 이용자 기기의 브라우저 저장소(localStorage)에만 저장합니다. 브라우저에서 이 사이트의 데이터를 지우면 함께 사라집니다.</li><li>다음 막으로 넘어갈 때 쓰는 표시 하나는 탭을 닫으면 사라지는 저장소(sessionStorage)에 잠깐 두며, 다음 막을 열 때 바로 지웁니다.</li><li>서비스는 서버나 데이터베이스에 개인정보를 저장하지 않습니다.</li></ul>
+          <ul><li>위 값은 서버로 보내지 않고 이용자 기기의 브라우저 저장소(localStorage)에만 저장합니다. 브라우저에서 이 사이트의 데이터를 지우면 함께 사라집니다.</li><li>다음 막으로 넘어갈 때 쓰는 표시 하나는 탭을 닫으면 사라지는 저장소(sessionStorage)에 잠깐 두며, 다음 막을 열 때 바로 지웁니다.</li><li>'판 저장'으로 만든 파일(.hsg)은 이용자 기기에 내려받아지며 서버로 보내지 않습니다. 파일을 언제 지울지는 이용자가 정합니다. 판 도중에 파일을 불러올 때는 그 내용을 sessionStorage에 잠깐 두었다가 판을 열면서 바로 지웁니다.</li><li>서비스는 서버나 데이터베이스에 개인정보를 저장하지 않습니다.</li></ul>
           <p><b>제4조 (제3자 제공과 처리 위탁)</b></p>
           <ul><li>제3자 제공: 처리한 정보를 제3자에게 제공하지 않습니다.</li><li>처리 위탁: 처리 업무를 다른 곳에 맡기지 않습니다.</li></ul>
           <p><b>제5조 (개인정보의 안전성 확보 조치)</b></p>
