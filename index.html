@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-B8GKDCwd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-WNT5mpRU.css">
+  <script type="module" crossorigin src="./assets/index-DDsgLP10.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bsw77uTl.css">
 </head>
 <body>
 <div id="game"></div>
@@ -49,6 +49,24 @@
     <ul class="res" id="res"></ul>
   </header>
   <div class="plate turn" id="turn"><span>턴</span><b id="turn-n">1</b><small id="turn-max">/ 40</small></div>
+  <div class="rcol">
+  <div class="plate counter" id="counter" aria-label="병종 상성: 창병은 기병, 기병은 궁병, 궁병은 창병을 칠 때 피해 50% 더. 거꾸로 치면 30% 덜">
+    <b>병종 상성</b>
+    <svg viewBox="0 0 180 158" aria-hidden="true">
+      <defs>
+        <marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b13f25" /></marker>
+        <clipPath id="cc"><circle r="21" /></clipPath>
+      </defs>
+      <g class="arr" marker-end="url(#ca)"><line x1="104" y1="54" x2="134" y2="99" /><line x1="124" y1="122" x2="58" y2="122" /><line x1="45" y1="100" x2="75" y2="55" /></g>
+      <g class="pct"><text x="135" y="70">+50%</text><text x="90" y="141">+50%</text><text x="45" y="70">+50%</text></g>
+      <g transform="translate(90 32)"><circle r="22" /><image href="assets/spear_0.webp" x="-14" y="-24" width="28" height="54" clip-path="url(#cc)" /><text y="19">창병</text></g>
+      <g transform="translate(150 122)"><circle r="22" /><image href="assets/cavalry_0.webp" x="-21" y="-20" width="44" height="40" clip-path="url(#cc)" /><text y="19">기병</text></g>
+      <g transform="translate(30 122)"><circle r="22" /><image href="assets/archer_0.webp" x="-14" y="-24" width="28" height="54" clip-path="url(#cc)" /><text y="19">궁병</text></g>
+    </svg>
+    <small>화살표 쪽을 치면 피해 +50%<br />거꾸로 치면 −30%</small>
+  </div>
+    <div class="plate pacts" id="pacts" hidden></div>
+  </div>
   <section class="plate panel" id="panel" hidden></section>
   <div class="tip" id="tip" hidden></div>
   <div class="res-tip" id="res-tip" hidden></div>
