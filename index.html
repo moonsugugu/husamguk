@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>후삼국시대 — 한국사 전략 2편</title>
 <meta name="description" content="후백제·후고구려(고려)·신라 가운데 한 나라를 골라 세 막에 걸쳐 후삼국시대(900~936년)의 역사를 따라가는 한국사 전략 수업 활동입니다.">
 <meta property="og:type" content="website">
@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-E6QgDUIx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CA76Q3jg.css">
+  <script type="module" crossorigin src="./assets/index-C3WcbN7e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfS_a2mM.css">
 </head>
 <body>
 <div id="game"></div>
@@ -70,14 +70,15 @@
   <section class="plate panel" id="panel" hidden></section>
   <div class="tip" id="tip" hidden></div>
   <div class="res-tip" id="res-tip" hidden></div>
-  <p class="hint" id="hint"></p>
+  <p class="hint" id="hint" role="status" aria-live="polite"></p>
   <button class="opt-btn" id="opt-btn" aria-label="설정">설정</button>
-  <aside class="advisor" id="advisor" hidden></aside>
-  <div class="card-wrap opts-wrap" id="opts" hidden>
+  <aside class="advisor" id="advisor" role="status" aria-live="polite" hidden></aside>
+  <div class="card-wrap opts-wrap" id="opts" role="dialog" aria-modal="true" aria-labelledby="opts-title" hidden>
     <article class="card opts">
       <span class="era-kicker">후삼국시대 · 설정</span>
-      <h2>게임 설정</h2>
+      <h2 id="opts-title">게임 설정</h2>
       <div class="opt-row"><b>신하의 안내</b><div class="seg" id="opt-guide"></div></div>
+      <div class="opt-row"><b>적의 차례</b><div><div class="seg" id="opt-watch"></div><small>빨리 넘겨도 우리 부대와 성이 공격받는 싸움은 보여 줍니다.</small></div></div>
       <div class="opt-row"><b>배경음악</b><div class="seg" id="opt-bgm"></div></div>
       <div class="opt-row"><b>효과음</b><div class="seg" id="opt-sfx"></div></div>
       <div class="opt-row"><b>처음 안내</b><button class="adv-off" id="opt-reset">처음부터 다시 듣기</button></div>
@@ -99,7 +100,7 @@
     <button class="btn" id="end-turn">턴 넘기기<kbd>Space</kbd></button></div>
   </div>
   <div class="cutin" id="cutin" hidden></div>
-  <div class="card-wrap" id="card" hidden>
+  <div class="card-wrap" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
     <article class="card">
       <figure class="scene" id="card-scene" hidden><img alt=""></figure>
       <span class="era-kicker" id="card-kicker"></span>
@@ -110,6 +111,7 @@
       <button class="btn" id="card-btn"></button>
     </article>
   </div>
+  <section id="sheet"></section>
   <div class="gc-wrap gl-wrap" id="glineup" hidden></div>
   <div class="gc-wrap" id="gcard" hidden></div>
   <div class="start" id="start">
@@ -129,22 +131,25 @@
       <span class="era-kicker">한국사 전략 · 2편</span>
       <h1>후삼국시대</h1>
       <p class="series-note">1편 <a href="https://samguk.mumuworld.com/" target="_blank" rel="noopener">「한국사 전략: 삼국시대」</a>(무무클래스님)의 틀을 이어받아 만든 2편입니다.</p>
+      <button class="btn cont" id="continue-auto" hidden></button>
       <button class="btn cont" id="continue" hidden></button>
       <button class="adv-off lobby-load" id="lobby-load">저장한 판 불러오기 (파일)</button>
       <input type="file" id="load-file" hidden>
       <div class="acts" id="acts"></div>
+      <details class="start-set" id="start-set"><summary><b>판 설정</b><span id="start-sum"></span></summary>
       <div class="guide-pick"><b>판 길이</b><div class="seg" id="start-pace"></div><span id="start-pace-note"></span></div>
       <div class="guide-pick"><b>적의 기세</b><div class="seg" id="start-foe"></div><span id="start-foe-note"></span></div>
       <div class="guide-pick"><b>자원 생산량</b><div class="seg" id="start-rich"></div><span id="start-rich-note"></span></div>
       <div class="guide-pick"><b>신하의 안내</b><div class="seg" id="start-guide"></div><span id="start-guide-note"></span></div>
       <div class="guide-pick"><b>튜토리얼</b><div class="seg" id="start-tut"></div><span id="start-tut-note"></span></div>
+      </details>
       <p class="lead" id="lead"></p>
       <div class="kingdoms" id="kingdoms"><p id="boot-note" class="boot-note">후삼국시대를 불러오는 중이에요…</p></div>
       <section class="privacy-policy">
         <details id="privacy">
           <summary>학교용 SW 보안 및 개인정보보호 준수 안내<small>개인정보 처리방침</small></summary>
           <div class="privacy-cards">
-            <div><h3>최소처리 원칙 준수</h3><ul><li><b>데이터 최소화:</b> 회원가입과 로그인 없이 쓰며, 실명·전화번호·이메일·주소·사진·위치를 받지 않습니다.</li><li><b>처리 항목:</b> 고른 나라와 막, 막마다 이룬 목표·확인 문제 수, 판 설정, 소리 켜기·끄기, 본 안내 목록입니다.</li><li><b>보유 기간:</b> 서버로 보내지 않고 이용자 기기의 브라우저에만 저장합니다.</li></ul></div>
+            <div><h3>최소처리 원칙 준수</h3><ul><li><b>데이터 최소화:</b> 회원가입과 로그인 없이 쓰며, 실명·전화번호·이메일·주소·사진·위치를 받지 않습니다.</li><li><b>처리 항목:</b> 고른 나라와 막, 하던 판의 진행 내용, 바로 앞 막에서 이룬 목표·확인 문제 수, 판 설정, 소리 켜기·끄기, 본 안내 목록입니다.</li><li><b>보유 기간:</b> 서버로 보내지 않고 이용자 기기의 브라우저에만 저장합니다.</li></ul></div>
             <div><h3>개인정보 안전조치 의무</h3><ul><li><b>서버 저장 없음:</b> 진행 내용은 이용자 기기 안에서만 계산하고 저장합니다.</li><li><b>외부 전송 차단:</b> 외부 AI, 광고, 이용 분석 도구를 쓰지 않습니다.</li></ul></div>
             <div><h3>열람/정정/삭제/처리정지 절차</h3><ul><li><b>이용자 권리 보장:</b> 보호책임자에게 이메일로 요청하면 지체 없이 처리합니다.</li><li><b>바로 지우기:</b> 브라우저 설정에서 이 사이트의 데이터를 지우면 저장된 값이 모두 사라집니다.</li></ul></div>
             <div><h3>만14세 미만 아동의 개인정보 보호</h3><ul><li><b>법정대리인 권리:</b> 법정대리인은 아동의 개인정보에 대해 제6조의 권리를 대신 행사할 수 있습니다.</li><li><b>안전한 참여:</b> 법정대리인 동의가 필요한 개인정보(실명, 연락처 등)를 받지 않도록 만들었습니다.</li></ul></div>
@@ -153,20 +158,20 @@
           <h3>한국사 전략: 후삼국시대 개인정보 처리방침</h3>
           <p><b>제1조 (총칙)</b> 「한국사 전략: 후삼국시대」(이하 &#x27;서비스&#x27;)는 문수네집이 운영하는 수업용 한국사 전략 웹앱입니다. 서비스는 「개인정보 보호법」을 지키며, 꼭 필요한 정보만 처리합니다. 회원가입과 로그인 없이 쓸 수 있습니다. 이 방침은 서비스 첫 화면 맨 아래에서 볼 수 있습니다.</p>
           <p><b>제2조 (처리하는 개인정보 항목과 목적)</b> 서비스는 이름이나 글을 입력받지 않으며, 다음 값만 처리합니다.</p>
-          <ul><li>처리 항목: 고른 나라와 막, 막마다 이룬 목표 수와 확인 문제 맞힌 수, 판 길이·적의 기세·신하의 안내 설정, 배경음악·효과음 켜기와 끄기, 이미 본 안내 목록, 따라 하기(튜토리얼)를 마쳤는지 여부, 설정의 '판 저장'을 누르면 만드는 저장 파일에 담기는 판의 진행 내용(땅·성·부대·곳간 등)</li><li>처리 목적: 다음 막 이어 하기, 판을 파일로 저장해 나중에 이어 하기, 설정 기억</li><li>받지 않는 정보: 실명, 전화번호, 이메일, 주소, 사진, 위치</li></ul>
+          <ul><li>처리 항목: 고른 나라와 막, 바로 앞 막에서 이룬 목표 수와 확인 문제 맞힌 수, 하던 판의 진행 내용(땅·성·부대·곳간·회의에서 고른 길 등. 턴을 넘겨 우리 차례가 다시 올 때와 저장한 판을 불러올 때 저절로 남기고, 설정의 '판 저장'을 누르면 파일로도 만듭니다), 판 길이·적의 기세·자원 생산량·신하의 안내·적의 차례 보기 설정, 배경음악·효과음 켜기와 끄기, 이미 본 안내 목록, 따라 하기(튜토리얼)를 마쳤는지 여부</li><li>처리 목적: 하던 판과 다음 막 이어 하기, 판을 파일로 저장해 나중에 이어 하기, 설정 기억, 수업 결과지 인쇄</li><li>수업 결과지: 막이 끝나고 '수업 결과지 인쇄'를 누르면 고른 길과 확인 문제 답을 종이에 찍습니다. 학년·반·번호·이름은 종이에 손으로 적는 빈칸이며, 화면에서 받거나 저장하지 않습니다. 이름을 적은 종이는 나눠 준 선생님이나 학교가 관리합니다.</li><li>받지 않는 정보: 실명, 전화번호, 이메일, 주소, 사진, 위치</li></ul>
           <p><b>제3조 (보유 기간과 파기)</b></p>
-          <ul><li>위 값은 서버로 보내지 않고 이용자 기기의 브라우저 저장소(localStorage)에만 저장합니다. 브라우저에서 이 사이트의 데이터를 지우면 함께 사라집니다.</li><li>다음 막으로 넘어갈 때 쓰는 표시 하나는 탭을 닫으면 사라지는 저장소(sessionStorage)에 잠깐 두며, 다음 막을 열 때 바로 지웁니다.</li><li>'판 저장'으로 만든 파일(.hsg)은 이용자 기기에 내려받아지며 서버로 보내지 않습니다. 파일을 언제 지울지는 이용자가 정합니다. 판 도중에 파일을 불러올 때는 그 내용을 sessionStorage에 잠깐 두었다가 판을 열면서 바로 지웁니다.</li><li>서비스는 서버나 데이터베이스에 개인정보를 저장하지 않습니다.</li></ul>
+          <ul><li>위 값은 서버로 보내지 않고 이용자 기기의 브라우저 저장소(localStorage)에만 저장합니다. 브라우저에서 이 사이트의 데이터를 지우면 함께 사라집니다.</li><li>저절로 남긴 판은 가장 최근 것 하나만 두며, 막을 끝까지 마치면 지웁니다. 판에서 지면 다시 해 볼 수 있게 남겨 두고, 새 판을 시작해 첫 턴을 넘기거나 저장한 판을 불러오면 새 내용으로 바뀝니다.</li><li>다음 막으로 가져갈 기록(나라, 막, 이룬 목표 수, 맞힌 문제 수, 판 설정)은 3막을 마치면 지우고, 그 전에는 새 기록으로 바뀔 때까지 둡니다. 설정과 본 안내 목록은 브라우저에서 이 사이트의 데이터를 지울 때까지 남습니다.</li><li>브라우저가 저장을 막아 둔 기기에서는 같은 값을 그 탭 안(탭 이름)에만 잠깐 두며, 탭을 닫으면 사라집니다.</li><li>다음 막으로 넘어갈 때 쓰는 표시 하나는 탭을 닫으면 사라지는 저장소(sessionStorage)에 잠깐 두며, 다음 막을 열 때 바로 지웁니다.</li><li>'판 저장'으로 만든 파일(.hsg)은 이용자 기기에 내려받아지며 서버로 보내지 않습니다. 파일을 언제 지울지는 이용자가 정합니다. 판 도중에 파일을 불러올 때는 그 내용을 sessionStorage에 잠깐 두었다가 판을 열면서 바로 지웁니다.</li><li>서비스는 서버나 데이터베이스에 개인정보를 저장하지 않습니다.</li></ul>
           <p><b>제4조 (제3자 제공과 처리 위탁)</b></p>
           <ul><li>제3자 제공: 처리한 정보를 제3자에게 제공하지 않습니다.</li><li>처리 위탁: 처리 업무를 다른 곳에 맡기지 않습니다.</li></ul>
           <p><b>제5조 (개인정보의 안전성 확보 조치)</b></p>
-          <ul><li>서버 저장 없음: 진행 내용은 이용자 기기 안에서만 계산하고 저장하며, 서버로 보내지 않습니다.</li><li>외부 전송 차단: 외부 AI, 광고, 이용 분석 도구를 쓰지 않습니다. 화면 글꼴(Google Fonts)만 외부에서 불러오며, 이때 진행 내용이나 설정은 보내지 않습니다.</li></ul>
+          <ul><li>서버 저장 없음: 진행 내용은 이용자 기기 안에서만 계산하고 저장하며, 서버로 보내지 않습니다.</li><li>외부 전송 차단: 외부 AI, 광고, 이용 분석 도구를 쓰지 않습니다. 화면 글꼴(Google Fonts)만 외부에서 불러오며, 이때 진행 내용이나 설정은 보내지 않습니다.</li><li>접속 정보: 이 웹페이지는 GitHub Pages에서 열리고 글꼴은 Google Fonts에서 옵니다. 다른 웹사이트와 마찬가지로 접속할 때 IP 주소와 브라우저 종류 같은 접속 정보가 GitHub와 Google에 전달되며, 문수네집은 이 정보를 받거나 모으지 않습니다.</li></ul>
           <p><b>제6조 (이용자의 권리와 행사 방법)</b></p>
           <ul><li>이용자는 언제든 자기 개인정보의 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 제8조의 보호책임자에게 이메일로 요청하면 지체 없이 처리합니다. 기기에 저장된 값은 브라우저 설정에서 이 사이트의 데이터를 지우면 바로 삭제됩니다.</li></ul>
           <p><b>제7조 (만 14세 미만 아동의 개인정보 보호)</b></p>
           <ul><li>서비스는 법정대리인 동의가 필요한 개인정보(실명, 연락처 등)를 받지 않도록 만들었습니다. 아동은 선생님 지도 아래 이름을 넣지 않고 참여하며, 법정대리인은 아동의 개인정보에 대해 제6조의 권리를 대신 행사할 수 있습니다.</li></ul>
           <p><b>제8조 (개인정보 보호책임자)</b></p>
           <ul><li>성명: 이문수 (문수네집 운영팀)</li><li>연락처: xdaethx@naver.com</li></ul>
-          <p><b>부칙</b> 이 방침은 2026년 12월 20일부터 시행합니다.</p>
+          <p><b>부칙</b> 이 방침은 2026년 12월 25일부터 시행합니다.</p>
         </details>
       </section>
     </div>
